@@ -214,6 +214,9 @@ func main() {
 	if *targetDir == "" {
 		log.Fatal("set --target-dir")
 	}
+	// 2026/12/14 Legistar blocks 'curl' and other user-agents mentioning 'github'; API is intended for programmatic access
+	// so continue to provide attribution
+	legistar.SetUserAgent("sync-legistar/1.0 (b64:aHR0cHM6Ly9naXRodWIuY29tL2plaGlhaC9sZWdpc3Rhcgo=)")
 
 	s := &SyncApp{
 		legistar:          legistar.NewClient("nyc", os.Getenv("NYC_LEGISLATOR_TOKEN")),

@@ -22,6 +22,10 @@ const apiBase = "https://webapi.legistar.com/v1/"
 
 var userAgent = fmt.Sprintf("Go-http-client/%s (https://github.com/jehiah/legislator)", strings.TrimPrefix(runtime.Version(), "go"))
 
+func SetUserAgent(ua string) {
+	userAgent = ua
+}
+
 type Filter struct {
 	Skip   int    // $skip
 	Filter string // $filter
